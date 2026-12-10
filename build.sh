@@ -50,8 +50,8 @@ mkdir -p "$OUT/dex"
   --output "$OUT/dex" \
   $(find "$OUT/classes" -name "*.class")
 
-echo "=== 5. add dex to apk ==="
-( cd "$OUT" && zip -q base.apk dex/*.dex )
+echo "=== 5. add dex to apk (classes.dex must be at ROOT) ==="
+( cd "$OUT" && cp dex/classes.dex . && zip -q base.apk classes.dex )
 ( cd "$OUT" && unzip -l base.apk | grep -E "\.dex|\.arsc|AndroidManifest" )
 
 echo "=== 6. zipalign ==="
