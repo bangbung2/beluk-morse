@@ -31,6 +31,8 @@ mkdir -p "$OUT/gen"
   --java "$OUT/gen" \
   --min-sdk-version 21 \
   --target-sdk-version 35 \
+  --version-code 1 \
+  --version-name 0.1.0 \
   -o "$OUT/base.apk"
 
 echo "=== 3. javac ==="
